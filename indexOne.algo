@@ -1,0 +1,66 @@
+ALGORITHM Problem_1
+VAR
+    setOne : ARRAY_OF INTEGER[4]
+    setTwo : ARRAY_OF INTEGER[5]
+    setThree : ARRAY_OF INTEGER[9]
+    i, j, k, l, m, count, count2, newCount, found, sum, r : INTEGER
+BEGIN
+
+    // Step 1: Build setThree (symmetric difference)
+    count := 0
+    FOR i FROM 0 TO 3 DO
+        m := 0
+        k := setOne[i]
+        FOR j FROM 0 TO 4 DO
+            l := setTwo[j]
+            IF (k = l) THEN
+                m := 1
+            END_IF
+        END_FOR
+        IF (m = 0) THEN
+            setThree[count] := k
+            count := count + 1
+        END_IF
+    END_FOR
+
+    FOR i FROM 0 TO 4 DO
+        m := 0
+        k := setTwo[i]
+        FOR j FROM 0 TO 3 DO
+            l := setOne[j]
+            IF (k = l) THEN
+                m := 1
+            END_IF
+        END_FOR
+        IF (m = 0) THEN
+            setThree[count] := k
+            count := count + 1
+        END_IF
+    END_FOR
+
+    // Step 2: Remove duplicates
+    count2 := count   // initialize count2
+    newCount := 0
+    FOR i FROM 0 TO count2 - 1 DO
+        found := 0
+        FOR j FROM 0 TO newCount - 1 DO
+            IF setThree[i] = setThree[j] THEN
+                found := 1
+            END_IF
+        END_FOR
+        IF found = 0 THEN
+            setThree[newCount] := setThree[i]
+            newCount := newCount + 1
+        END_IF
+    END_FOR
+    count2 := newCount
+
+    // Step 3: Sum elements
+    sum := 0
+    FOR r FROM 0 TO count2 - 1 DO
+        sum := sum + setThree[r]
+    END_FOR
+
+    WRITE("The sum: ", sum)
+
+END

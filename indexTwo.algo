@@ -1,0 +1,44 @@
+ALGORITHM Problem_2
+VAR
+    n, i, j : INTEGER
+    size : INTEGER
+    ps : REAL
+    // Example vectors (can modify values)
+    v1_1, v2_1 : ARRAY_OF REAL[3] := [1, 2, 3], [3, -6, 1]
+    v1_2, v2_2 : ARRAY_OF REAL[3] := [2, 0, 1], [0, 1, 0]
+BEGIN
+
+    // Number of vector pairs
+    n := 2
+
+    // Loop through each vector pair
+    FOR i FROM 1 TO n DO
+        IF i = 1 THEN
+            size := 3
+            CALL dot_product(v1_1, v2_1, size, ps)
+        ELSE
+            size := 3
+            CALL dot_product(v1_2, v2_2, size, ps)
+        END_IF
+
+        // Check orthogonality
+        IF ps = 0 THEN
+            WRITE("Vector pair ", i, " are orthogonal")
+        ELSE
+            WRITE("Vector pair ", i, " are not orthogonal")
+        END_IF
+    END_FOR
+
+END
+
+
+// Procedure: Dot Product
+PROCEDURE dot_product(VAR vector1 : ARRAY_OF REAL, VAR vector2 : ARRAY_OF REAL, n : INTEGER, OUT ps : REAL)
+VAR
+    i : INTEGER
+BEGIN
+    ps := 0
+    FOR i FROM 0 TO n - 1 DO
+        ps := ps + vector1[i] * vector2[i]
+    END_FOR
+END_PROCEDURE
